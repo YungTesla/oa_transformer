@@ -1,0 +1,34 @@
+# Main comparison (Table 1 of the paper).
+#
+# 4 models × 3 datasets × 4 horizons × 5 seeds = 240 runs.
+# Encoded in Python at run/search_space.py::MAIN_SEARCH_SPACE.
+# This YAML is the descriptive/canonical form for reviewers.
+
+experiment: main
+description: >
+  Controlled pair-wise comparison of vanilla, outcome-aware, lagged-features,
+  and DLinear on three datasets and four horizons.
+
+model:
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  d_ff: 128
+  dropout: 0.1
+  k: 16
+
+data:
+  seq_len: 336
+
+training:
+  lr: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  scheduler: cosine
+
+grid:
+  model: [vanilla, oa, lagged, dlinear]
+  dataset: [ETTh1, Electricity, Exchange]
+  horizon: [96, 192, 336, 720]
+  seed: [42, 43, 44, 45, 46]

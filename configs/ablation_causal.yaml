@@ -1,0 +1,37 @@
+# Mask ablation: outcome vs. causal (Table 3 of the paper).
+#
+# OA architecture with mask_type=causal rather than outcome.
+# Isolates the effect of the outcome mask from the per-layer W_V change.
+# 1 × 4 × 5 = 20 runs.
+# Encoded in Python at run/ablations.py::CAUSAL_ABLATION.
+
+experiment: ablation_causal
+description: >
+  OA architecture with standard causal attention instead of the outcome
+  mask. Tests whether any OA gain/loss comes from the V-pathway change
+  or from the mask itself.
+
+model:
+  model: oa
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  d_ff: 128
+  dropout: 0.1
+  k: 16
+  mask_type: causal
+
+data:
+  dataset: ETTh1
+  seq_len: 336
+
+training:
+  lr: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  scheduler: cosine
+
+grid:
+  horizon: [96, 192, 336, 720]
+  seed: [42, 43, 44, 45, 46]

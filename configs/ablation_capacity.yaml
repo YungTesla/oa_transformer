@@ -1,0 +1,59 @@
+# Capacity ablation (Table 4 of the paper).
+#
+# Tests whether OA benefits from a larger d_model / d_k. The concern: if
+# d_k=16 is too narrow to represent the outcome signal, OA could lose by
+# bottleneck rather than by hypothesis.
+#
+# 2 models (vanilla, oa) × 2 d_model (128, 256) × 2 horizons × 3 seeds
+# = 24 GPU runs.
+# Encoded in Python at run/ablations.py::CAPACITY_ABLATION_CONFIGS.
+
+experiment: ablation_capacity
+description: >
+  Capacity ablation to test whether d_k=16 bottlenecks the V-pathway
+  disproportionately for OA.
+
+model:
+  n_heads: 4
+  n_layers: 2
+  dropout: 0.1
+  k: 16
+  mask_type: outcome
+
+data:
+  dataset: ETTh1
+  seq_len: 336
+
+training:
+  lr: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  scheduler: cosine
+
+# Explicit configs (d_ff coupled to d_model via d_ff = 2 * d_model):
+configs:
+  - {model: vanilla, d_model: 128, d_ff: 256, horizon: 96,  seed: 42}
+  - {model: vanilla, d_model: 128, d_ff: 256, horizon: 96,  seed: 43}
+  - {model: vanilla, d_model: 128, d_ff: 256, horizon: 96,  seed: 44}
+  - {model: vanilla, d_model: 128, d_ff: 256, horizon: 336, seed: 42}
+  - {model: vanilla, d_model: 128, d_ff: 256, horizon: 336, seed: 43}
+  - {model: vanilla, d_model: 128, d_ff: 256, horizon: 336, seed: 44}
+  - {model: oa,      d_model: 128, d_ff: 256, horizon: 96,  seed: 42}
+  - {model: oa,      d_model: 128, d_ff: 256, horizon: 96,  seed: 43}
+  - {model: oa,      d_model: 128, d_ff: 256, horizon: 96,  seed: 44}
+  - {model: oa,      d_model: 128, d_ff: 256, horizon: 336, seed: 42}
+  - {model: oa,      d_model: 128, d_ff: 256, horizon: 336, seed: 43}
+  - {model: oa,      d_model: 128, d_ff: 256, horizon: 336, seed: 44}
+  - {model: vanilla, d_model: 256, d_ff: 512, horizon: 96,  seed: 42}
+  - {model: vanilla, d_model: 256, d_ff: 512, horizon: 96,  seed: 43}
+  - {model: vanilla, d_model: 256, d_ff: 512, horizon: 96,  seed: 44}
+  - {model: vanilla, d_model: 256, d_ff: 512, horizon: 336, seed: 42}
+  - {model: vanilla, d_model: 256, d_ff: 512, horizon: 336, seed: 43}
+  - {model: vanilla, d_model: 256, d_ff: 512, horizon: 336, seed: 44}
+  - {model: oa,      d_model: 256, d_ff: 512, horizon: 96,  seed: 42}
+  - {model: oa,      d_model: 256, d_ff: 512, horizon: 96,  seed: 43}
+  - {model: oa,      d_model: 256, d_ff: 512, horizon: 96,  seed: 44}
+  - {model: oa,      d_model: 256, d_ff: 512, horizon: 336, seed: 42}
+  - {model: oa,      d_model: 256, d_ff: 512, horizon: 336, seed: 43}
+  - {model: oa,      d_model: 256, d_ff: 512, horizon: 336, seed: 44}

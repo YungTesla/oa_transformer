@@ -1,0 +1,31 @@
+model:
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  d_ff: 128
+  dropout: 0.1
+  k: 16
+
+data:
+  seq_len: 336
+  datasets:
+    ETTh1:
+      url: "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv"
+      c_in: 7
+    Electricity:
+      url: "https://archive.ics.uci.edu/ml/machine-learning-databases/00321/LD2011_2014.txt.zip"
+      c_in: 321
+    Exchange:
+      url: "https://github.com/laiguokun/multivariate-time-series-data/raw/master/exchange_rate/exchange_rate.txt.gz"
+      c_in: 8
+
+training:
+  lr: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  scheduler: cosine
+
+mlflow:
+  tracking_uri: "http://mlflow.platform.svc.cluster.local:5000"
+  experiment_name: "dne-outcome-aware"

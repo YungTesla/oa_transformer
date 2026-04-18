@@ -1,0 +1,36 @@
+# k-ablation (Figure 2 of the paper).
+#
+# Varies the outcome window k for the OA model on ETTh1.
+# k=16 is omitted here because it is already covered in main_table.yaml.
+# 3 × 4 × 5 = 60 runs.
+# Encoded in Python at run/ablations.py::K_ABLATION.
+
+experiment: ablation_k
+description: >
+  Sensitivity of OA performance to the outcome-window size k. Tests whether
+  there is a k-regime where OA gains an advantage over vanilla attention.
+
+model:
+  model: oa
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  d_ff: 128
+  dropout: 0.1
+  mask_type: outcome
+
+data:
+  dataset: ETTh1
+  seq_len: 336
+
+training:
+  lr: 1.0e-4
+  batch_size: 32
+  epochs: 100
+  patience: 10
+  scheduler: cosine
+
+grid:
+  k: [4, 8, 24]
+  horizon: [96, 192, 336, 720]
+  seed: [42, 43, 44, 45, 46]

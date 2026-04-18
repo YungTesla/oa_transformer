@@ -1,0 +1,6 @@
+torch>=2.2
+numpy
+pandas
+scipy
+pyyaml
+mlflow>=2.10
